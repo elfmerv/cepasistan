@@ -81,7 +81,29 @@
     </section>
 
     <section class="panel">
-      <h2>İşlem Geçmişi</h2>
+      <div class="history-header">
+        <h2>İşlem Geçmişi</h2>
+        <button type="button" id="export-csv-btn" class="secondary-btn">Excel (CSV) İndir</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="İşlem ara (ör. kahve, burs)..." />
+        <select id="filter-type">
+          <option value="all">Tüm Türler</option>
+          <option value="expense">Sadece Giderler</option>
+          <option value="income">Sadece Gelirler</option>
+        </select>
+        <select id="filter-category">
+          <option value="all">Tüm Kategoriler</option>
+          <option value="Beslenme">Beslenme</option>
+          <option value="Ulaşım">Ulaşım</option>
+          <option value="Barınma">Barınma</option>
+          <option value="Sosyal">Sosyal</option>
+          <option value="Eğitim">Eğitim</option>
+          <option value="Gelir">Gelir / Burs</option>
+        </select>
+      </div>
+
       <ul id="tx-list" class="tx-list"></ul>
     </section>
   </main>

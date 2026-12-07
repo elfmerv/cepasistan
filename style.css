@@ -106,7 +106,8 @@ body {
   color: #1e293b;
 }
 
-.goal-header {
+.goal-header,
+.history-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -115,7 +116,8 @@ body {
   margin-bottom: 0.9rem;
 }
 
-.goal-header h2 {
+.goal-header h2,
+.history-header h2 {
   margin-bottom: 0;
 }
 
@@ -146,6 +148,12 @@ button:hover {
   opacity: 0.9;
 }
 
+.secondary-btn {
+  background-color: #0f172a;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.9rem;
+}
+
 .progress-bar {
   width: 100%;
   height: 14px;
@@ -167,8 +175,19 @@ button:hover {
   gap: 0.6rem;
 }
 
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
 #tx-form input,
-#tx-form select {
+#tx-form select,
+.filter-bar input,
+.filter-bar select {
   padding: 0.65rem;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
@@ -251,7 +270,8 @@ button:hover {
 }
 
 @media (max-width: 700px) {
-  #tx-form {
+  #tx-form,
+  .filter-bar {
     grid-template-columns: 1fr;
   }
 }

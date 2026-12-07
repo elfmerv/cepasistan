@@ -16,6 +16,11 @@ const goalFill = document.getElementById('goal-fill');
 const goalStatus = document.getElementById('goal-status');
 const categoryBreakdown = document.getElementById('category-breakdown');
 
+const searchInput = document.getElementById('search-input');
+const filterType = document.getElementById('filter-type');
+const filterCategory = document.getElementById('filter-category');
+const exportCsvBtn = document.getElementById('export-csv-btn');
+
 let transactions = JSON.parse(localStorage.getItem('cepasistan_tx')) || [];
 let savingsGoal = parseFloat(localStorage.getItem('cepasistan_goal')) || 0;
 let savedColor = localStorage.getItem('cepasistan_theme') || '#2563eb';
@@ -112,12 +117,23 @@ function renderCategoryBreakdown() {
 function renderTransactions() {
   txList.innerHTML = '';
 
-  if (transactions.length === 0) {
-    txList.innerHTML = '<li class="tx-item"><small>Henüz kayıt yok. Yukarıdan gelir veya gider ekleyebilirsin.</small></li>';
+  const query = searchInput.value.trim().toLowerCase();
+  const selectedType = filterType.value;
+  const selectedCat = filterCategory.value;
+
+  const filtered = transactions.filter(tx => {
+    const matchesSearch = tx.desc.toLowerCase().includes(query);
+    const matchesType = selectedType === 'all' || tx.type === selectedType;
+    const matchesCat = selectedCat === 'all' || tx.category === selectedCat;
+    return matchesSearch && matchesType && matchesCat;
+  });
+
+  if (filtered.length === 0) {
+    txList.innerHTML = '<li class="tx-item"><small>Eşleşen kayıt bulunamadı.</small></li>';
     return;
   }
 
-  transactions.forEach(tx => {
+  filtered.forEach(tx => {
     const li = document.createElement('li');
     li.className = 'tx-item';
 
@@ -143,6 +159,36 @@ function deleteTransaction(id) {
   transactions = transactions.filter(tx => tx.id !== id);
   saveAndRender();
 }
+
+exportCsvBtn.addEventListener('click', () => {
+  if (transactions.length === 0) {
+    alert('İndirilecek kayıt bulunmuyor.');
+    return;
+  }
+
+  const headers = ['Tarih', 'Açıklama', 'Tür', 'Kategori', 'Tutar (TL)'];
+  const rows = transactions.map(tx => [
+    tx.date,
+    `"${tx.desc.replace(/"/g, '""')}"`,
+    tx.type === 'income' ? 'Gelir' : 'Gider',
+    tx.category,
+    tx.amount.toFixed(2)
+  ]);
+
+  const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `cepasistan_butce_${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+searchInput.addEventListener('input', renderTransactions);
+filterType.addEventListener('change', renderTransactions);
+filterCategory.addEventListener('change', renderTransactions);
 
 saveGoalBtn.addEventListener('click', () => {
   const val = parseFloat(goalInput.value);
