@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CepAsistan — Öğrenci Finans Paneli</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>CepAsistan</h1>
+        <p>Öğrenci bütçe, harcama ve birikim takip paneli</p>
+      </div>
+      <div class="theme-picker">
+        <label for="theme-color">Tema Rengi:</label>
+        <input type="color" id="theme-color" value="#2563eb" title="Uygulama rengini seç" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary">
+      <div class="card">
+        <span>Toplam Gelir</span>
+        <strong id="total-income">₺0,00</strong>
+      </div>
+      <div class="card">
+        <span>Toplam Gider</span>
+        <strong id="total-expense">₺0,00</strong>
+      </div>
+      <div class="card highlight">
+        <span>Kalan / Birikim</span>
+        <strong id="balance">₺0,00</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="goal-header">
+        <h2>Aylık Birikim Hedefi</h2>
+        <div class="goal-input-group">
+          <input type="number" id="goal-input" placeholder="Hedef tutar (₺)" min="0" step="50" />
+          <button type="button" id="save-goal-btn">Hedefi Kaydet</button>
+        </div>
+      </div>
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div id="goal-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <small id="goal-status">Henüz birikim hedefi belirlenmedi.</small>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Yeni Kayıt Ekle</h2>
+      <form id="tx-form">
+        <input type="text" id="desc" placeholder="Açıklama (ör. Yemekhane, Burs)" required />
+        <input type="number" id="amount" placeholder="Tutar (₺)" min="1" step="0.01" required />
+        <select id="type">
+          <option value="expense">Gider</option>
+          <option value="income">Gelir</option>
+        </select>
+        <select id="category">
+          <option value="Beslenme">Beslenme</option>
+          <option value="Ulaşım">Ulaşım</option>
+          <option value="Barınma">Barınma</option>
+          <option value="Sosyal">Sosyal</option>
+          <option value="Eğitim">Eğitim</option>
+          <option value="Gelir">Gelir / Burs</option>
+        </select>
+        <button type="submit">Ekle</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Kategori Bazlı Harcama Analizi</h2>
+      <div id="category-breakdown" class="category-list">
+        <small>Harcama ekledikçe en çok nereye para harcadığın burada görünecek.</small>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>İşlem Geçmişi</h2>
+      <ul id="tx-list" class="tx-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
